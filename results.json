@@ -1,0 +1,44 @@
+{
+  "data": "synthetic fictional policy documents; extractive answers, no LLM called",
+  "n_documents": 12,
+  "n_chunks": 36,
+  "n_questions": 24,
+  "tfidf_store": {
+    "hit_at_1": 1.0,
+    "hit_at_3": 1.0,
+    "mrr": 1.0,
+    "answer_keyword_support": 1.0,
+    "grounded_with_citation": 1.0
+  },
+  "hashing_store": {
+    "hit_at_1": 1.0,
+    "hit_at_3": 1.0,
+    "mrr": 1.0,
+    "answer_keyword_support": 1.0,
+    "grounded_with_citation": 1.0
+  },
+  "examples": [
+    {
+      "question": "How many days per week can employees work remotely?",
+      "answer": "Employees may work remotely up to three days per week. [remote-work#0]",
+      "citations": [
+        "remote-work#0"
+      ]
+    },
+    {
+      "question": "Who provides equipment for remote work?",
+      "answer": "Equipment for remote work, including a laptop and monitor, is provided by IT. [remote-work#2]",
+      "citations": [
+        "remote-work#2"
+      ]
+    },
+    {
+      "question": "Within how many days must business expenses be submitted?",
+      "answer": "Business expenses must be submitted within thirty days of purchase. [expenses#0]",
+      "citations": [
+        "expenses#0"
+      ]
+    }
+  ],
+  "out_of_scope_example": "I don't have information about that in the provided documents."
+}
