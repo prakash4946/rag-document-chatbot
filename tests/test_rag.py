@@ -50,5 +50,40 @@ class TestChatbot(unittest.TestCase):
         self.assertGreaterEqual(len(load_questions()), 20)
 
 
+
+
+class TestSecurityHardening(unittest.TestCase):
+    def test_dim_validation(self):
+        for bad in [0, -1, 8193, 1.5, True, "256"]:
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                HashingVectorStore([], dim=bad)
+        self.assertEqual(HashingVectorStore([], dim=8).dim, 8)
+
+    def test_k_and_query_validation(self):
+        bot = RagChatbot(load_corpus())
+        for bad_k in [0, -1, 101, 1.5, True]:
+            with self.assertRaises(ValueError, msg=repr(bad_k)):
+                bot.answer("annual leave", k=bad_k)
+            with self.assertRaises(ValueError, msg=repr(bad_k)):
+                bot.store.search("annual leave", k=bad_k)
+        with self.assertRaises(ValueError):
+            bot.answer("x" * 10_001)
+
+    def test_empty_corpus_is_clean(self):
+        bot = RagChatbot([])
+        result = bot.answer("anything at all?")
+        self.assertEqual(result["citations"], [])
+        self.assertEqual(TfidfVectorStore([]).search("q"), [])
+        self.assertEqual(HashingVectorStore([]).search("q"), [])
+
+    def test_size_caps(self):
+        with self.assertRaises(ValueError):
+            chunk_document("d", "Sentence. " * 30_000)
+        with self.assertRaises(ValueError):
+            chunk_document("d", "One. Two.", max_sentences=0)
+        with self.assertRaises(ValueError):
+            chunk_document("d", "One. Two.", max_sentences=2, overlap=2)
+
+
 if __name__ == "__main__":
     unittest.main()
